@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Astrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#a9c1d3;--dusty:#5f7d95;--cream:#f7f0e1;--beige:#e4d5bb;--gray:#8d918f;--ink:#37444f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#cbd9e3 radial-gradient(#ffffff55 1px,transparent 1.5px) 0 0/7px 7px;color:var(--ink);font:16px/1.65 Lora,Georgia,serif}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));transition:opacity .8s,visibility .8s}
+.hide{opacity:0;visibility:hidden;pointer-events:none}
+h1,h2,.hand,button{font-family:Caveat,cursive}
+h1{font-size:2.7rem;line-height:1.05;margin:14px 0}
+h2{font-size:2.1rem;line-height:1.1;margin-bottom:14px;color:var(--dusty)}
+p{margin-bottom:13px}
+.hand{font-size:1.4rem;line-height:1.3}
+
+/* ---------- opening ---------- */
+#intro{justify-content:center;overflow:auto}
+.stage{position:relative;width:320px;height:310px;flex:none}
+#env{position:absolute;left:10px;bottom:0;width:300px;height:185px;border:0;background:var(--beige);box-shadow:0 10px 22px #37444f40;cursor:pointer;perspective:700px;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:.8s}
+#intro.arrived #env{opacity:1;transform:none;pointer-events:auto}
+#env i{position:absolute;inset:0}
+.paper{inset:14px 18px!important;background:var(--cream);transition:transform .7s .5s}
+.pocket{background:#d9c7a8;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{background:#cdb996;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .6s,z-index 0s .3s;z-index:3}
+.seal{position:absolute;z-index:4;left:128px;top:90px;width:44px;height:44px;border-radius:48% 52% 50% 46%;background:var(--dusty);color:var(--cream);font:700 26px/42px Caveat,cursive;transition:opacity .3s}
+.to{position:absolute;z-index:2;left:0;right:0;bottom:14px;font:500 1.3rem Caveat,cursive;color:var(--ink)}
+#intro.open .flap{transform:rotateX(180deg);z-index:0}
+#intro.open .paper{transform:translateY(-70px)}
+#intro.open .seal{opacity:0}
+.dove{position:absolute;left:22px;top:28px;width:130px;z-index:5;pointer-events:none;animation:fly 3.6s cubic-bezier(.3,.6,.35,1) both}
+.wing{transform-box:fill-box;transform-origin:80% 100%;animation:flap .52s ease-in-out 7 alternate}
+.mail{animation:drop .9s 3.5s ease-in forwards}
+#intro.open .dove{animation:leave 1.5s ease-in forwards}
+#intro.open .wing{animation:flap .3s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(-75vw,-25vh)}40%{transform:translate(70px,-55px)}72%{transform:translate(20px,-25px)}100%{transform:none}}
+@keyframes flap{from{transform:rotate(8deg) scaleY(1)}to{transform:rotate(-6deg) scaleY(-.35)}}
+@keyframes drop{to{transform:translate(18px,45px) rotate(25deg);opacity:0}}
+@keyframes leave{to{transform:translate(85vw,-60vh) scale(.6);opacity:0}}
+#arrive{margin-top:18px;text-align:center;opacity:0;transition:opacity .8s}
+#intro.arrived #arrive{opacity:1}
+#arrive small{display:block;color:#4d6070}
+
+/* ---------- pages ---------- */
+.book{position:relative;flex:1;min-height:0;width:100%;max-width:460px}
+.page{position:absolute;inset:0;overflow-y:auto;padding:34px 24px 30px;background:var(--cream) radial-gradient(#8d918f18 1px,transparent 1.3px) 0 0/5px 5px;box-shadow:0 8px 24px #37444f38;border-radius:3px 9px 4px 6px;opacity:0;visibility:hidden;transform:translateX(30px) rotate(1deg);transition:.55s}
+.page.on{opacity:1;visibility:visible;transform:none}
+.page.past{transform:translateX(-30px) rotate(-1deg)}
+.photo{position:relative;background:#fffdf8;padding:9px 9px 6px;box-shadow:0 4px 12px #37444f35;width:58%;max-width:230px;margin:6px 0 22px;transform:rotate(-3deg)}
+.photo::before,.tape::before{content:"";position:absolute;top:-10px;left:32%;width:74px;height:22px;background:#a9c1d3b0;transform:rotate(-4deg)}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--blue);font:14px Lora,serif}
+.photo figcaption{font:500 1.15rem/1.2 Caveat,cursive;text-align:center;padding-top:5px}
+.right{margin-left:auto;margin-right:6px;transform:rotate(3deg)}
+.small{width:46%}
+.sky{width:90%;max-width:340px;margin:8px auto 0;transform:rotate(1.5deg)}
+.sky img{aspect-ratio:4/3}
+.over{margin:-22px 0 14px auto;width:42%;z-index:1}
+.note{position:relative;background:var(--blue);padding:18px 16px 12px;margin:20px 6px 14px 14px;transform:rotate(-1.5deg);box-shadow:0 3px 8px #37444f25}
+.note.alt{background:var(--beige);transform:rotate(1.2deg);margin:18px 18px 14px 2px}
+.tape::before{background:#f7f0e1c0}
+.sign{text-align:right;font-size:2rem;margin-top:8px}
+nav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:460px;padding-top:10px}
+button.nav{font-size:1.4rem;min-width:100px;min-height:46px;background:var(--cream);color:var(--ink);border:1.5px dashed var(--dusty);border-radius:4px;cursor:pointer}
+button.nav:disabled{visibility:hidden}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.dove,.wing,.mail{animation-duration:.01s;animation-delay:0s;animation-iteration-count:1}}
+.stamp{position:absolute;z-index:2;right:10px;bottom:44px;width:64px;height:64px;border:1.5px dashed var(--dusty);border-radius:50%;font:500 .9rem/1 Caveat,cursive;color:var(--dusty);display:grid;place-content:center;text-align:center;transform:rotate(-14deg)}
+details{margin:22px 4px 8px;background:#fffdf8;border:1.5px dashed var(--dusty);padding:12px 16px}
+summary{font:700 1.35rem Caveat,cursive;cursor:pointer}
+details p{margin:8px 0 0}
+#again{display:block;margin:12px auto 0;padding:0 18px}
+.feather{display:block;width:74px;margin:-4px 14px 0 auto;transform:rotate(18deg);opacity:0}
+#letter:not(.hide) .feather{animation:fall 3.2s .6s ease-in-out forwards}
+@keyframes fall{0%{opacity:0;transform:translate(-30px,-260px) rotate(-35deg)}20%{opacity:1}45%{transform:translate(-90px,-150px) rotate(40deg)}70%{transform:translate(10px,-70px) rotate(-18deg)}100%{opacity:1;transform:rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){#letter:not(.hide) .feather{animation-duration:.01s}}
+.hw{width:88%;max-width:320px;margin:22px auto 8px;transform:rotate(-1.5deg)}
+.hw img{aspect-ratio:auto;height:auto;background:none}
+.book{max-width:460px}
+#desk{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr 1fr;gap:14px;padding:12px;background:#b89b7a repeating-linear-gradient(93deg,#0000 0 22px,#7a5c3d22 22px 24px);border-radius:8px;overflow:auto}
+#desk>p{grid-column:1/-1;text-align:center}
+.item{position:relative;min-height:112px;border:0;background:var(--cream);color:var(--ink);font:700 1.4rem Caveat,cursive;box-shadow:0 7px 12px #37231540;cursor:pointer;transition:transform .2s}
+.item:active{transform:scale(1.05)}
+.i1{background:linear-gradient(var(--blue) 70%,#fffdf8 70%);border:8px solid #fffdf8;transform:rotate(-5deg)}
+.i1 span{position:absolute;bottom:0;left:0;right:0;font-size:1.1rem}
+.i2{transform:rotate(4deg);background:linear-gradient(160deg,#0000 49%,#8d918f30 50%,var(--cream) 52%)}
+.i3{background:var(--blue);transform:rotate(2deg)}
+.i4{background:var(--beige);transform:rotate(-3deg);border-radius:40px 40px 3px 3px}
+.i5{grid-column:1/-1;justify-self:center;width:66%;background:linear-gradient(28deg,#0000 49.6%,#8d918f55 50%,#0000 50.6%),linear-gradient(-28deg,#0000 49.6%,#8d918f55 50%,#0000 50.6%),#d9c7a8;transform:rotate(-1.5deg)}
+.item.read::after{content:"✓";position:absolute;top:2px;right:8px;color:var(--dusty)}
+#desk .feather{position:absolute;right:0;top:0;margin:8px;pointer-events:none}
+.page{transform:translateY(40px) scale(.92);z-index:2;padding-top:64px}
+.page.on{transform:none}
+.back{position:absolute;top:10px;right:10px;font-size:1.25rem;padding:4px 14px;min-height:44px;background:var(--beige);border:1.5px dashed var(--dusty);color:var(--ink);cursor:pointer}
+.stage{height:370px}
+#env{left:50px;width:220px;height:250px;background:#bd9a72}
+.pocket{background:#c9a77d}.flap{background:#ad8860;clip-path:polygon(0 0,100% 0,50% 48%)}
+.paper{background:var(--cream)}
+.seal{left:88px;top:96px;background:#5f7d95}
+.stamp{right:8px;bottom:42px}
+.twine{position:absolute;inset:0;z-index:3;background:linear-gradient(#0000 calc(48% - 2px),#f3ead6 0 calc(48% + 2px),#0000 0),linear-gradient(90deg,#0000 calc(50% - 2px),#f3ead6 0 calc(50% + 2px),#0000 0);transition:.7s}
+#intro.untied .twine{transform:translateY(120%) rotate(12deg);opacity:0}
+.dove{left:12px;top:4px}
+@media (max-height:600px){#intro{justify-content:flex-start}}
+.item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;line-height:1.05}
+.item img{width:62px;height:70px;object-fit:cover;border:4px solid #fffdf8;transform:rotate(-3deg);font-size:10px}
+.i1 span{position:static}
+.i1{background:var(--blue)}
+.off{grid-column:1/-1;justify-self:center;font:500 1.15rem/1.25 Caveat,cursive;background:#fffdf8;padding:8px 18px;text-align:center;border-block:2px dashed var(--gray);transform:rotate(1.5deg)}
+</style>
+</head>
+<body>
+
+<!-- Musik: taruh slow-down.mp3 di folder yang sama -->
+<audio id="song" src="ssn.mp3" loop preload="auto"></audio>
+
+<main class="screen hide" id="letter">
+  <div class="book">
+<div id="desk"><p class="hand">Off the clock. Pick anything up.</p><button class="item i1" data-n="0"><img src="n2.jpg" alt=""><span>A little sky</span></button><button class="item i2" data-n="1"><img src="n12.jpg" alt=""><span>For Astrid</span></button><button class="item i3" data-n="2"><img src="n8.jpg" alt=""><span>Little things</span></button><button class="item i4" data-n="3"><img src="n10.jpg" alt=""><span>Your days ahead</span></button><button class="item i5" data-n="4"><img src="n9.jpg" alt=""><span>Before you go</span></button><div class="off">bakery receipt<br>1 letter, just for you<br>no rush, take your time</div><svg class="feather" viewBox="0 0 80 40" aria-hidden="true">
+        <path d="M14 24C30 6 58 2 76 8 68 24 44 34 18 28z" fill="#fdfbf4" stroke="#5f7d95" stroke-width="1.2"/>
+        <path d="M2 32C24 24 48 16 70 10M32 20l-3-9M46 17l-2-10M38 21l8 9M54 15l8 8" fill="none" stroke="#8fa9bd" stroke-width="1.1" stroke-linecap="round"/>
+      </svg></div>
+
+    <!-- HALAMAN 1: COVER -->
+    <section class="page">
+      <figure class="photo sky"><img src="n5.jpg" alt="A piece of sky"></figure>
+      <figure class="photo over right"><img src="n1.jpg" alt="Nanami"></figure>
+      <h1>A Little Piece of Sky</h1>
+      <p class="hand">for Astrid Bangh<br>kept here by Zyan</p>
+      
+    </section>
+
+    <!-- HALAMAN 2: SURAT PEMBUKA (ganti dengan isi surat lamamu) -->
+    <section class="page">
+      <h2>Hi, Astrid.</h2>
+      <p>There's something about you that I don't think I've ever properly put into words.</p>
+      <p>Kadang ada hal-hal kecil dari seseorang yang terlihat biasa saja, tapi ternyata cukup membekas buat orang lain.</p>
+      <p>I don't know if you realize it, but the way you talk and the little stories you share are things I remember.</p>
+      <figure class="photo right small"><img src="n7.jpg" alt="Nanami"><figcaption>your letter's quiet guard</figcaption></figure>
+      <p class="hand">Not everything meaningful has to be something extraordinary.</p>
+    </section>
+
+    <!-- HALAMAN 3: LITTLE THINGS (ganti dengan hal nyata tentang Astrid) -->
+    <section class="page">
+      <h2>Little Things About You</h2>
+      <figure class="photo small"><img src="n4.jpg" alt="Nanami"></figure>
+      <div class="note tape">sometimes it's the little things you do, the way you tell stories, and your random little habits. They make you, well, you.</div>
+      <div class="note alt tape">Aku tahu Kk terkadang merasa kurang cantik. I just wish Kk could see yourself a little more kindly.</div>
+      <div class="note tape">Aku suka obrolan random kita. Somehow, even simple conversations can make an ordinary day better.</div>
+      <details>
+        <summary>one more, folded (tap)</summary>
+        <p class="hand">be kinder to yourself. You deserve that, too.</p>
+      </details>
+    </section>
+
+    <!-- HALAMAN 4: HARAPAN & DOA -->
+    <section class="page">
+      <h2>For your days ahead</h2>
+      <p>Kak, I hope there are many good things waiting for you in the days ahead.</p>
+      <figure class="photo right"><img src="n11.jpg" alt="Nanami"><figcaption>There's still so much ahead.</figcaption></figure>
+      <p>Semoga Kk bisa sampai ke tempat yang selama ini Kk inginkan. Semoga satu per satu hal yang Kk perjuangkan menemukan hasil terbaiknya.</p>
+      <p>Kalau nanti ada hari yang terasa berat, it's okay to take a break. Kk ngga harus punya semuanya figured out right now.</p>
+      <p class="hand">I hope life gives you more reasons to be happy. You deserve good days, too.</p>
+    </section>
+
+    <!-- HALAMAN 5: PENUTUP -->
+    <section class="page">
+      <h2>Before you close this</h2>
+      <p>Kak, I don't know what the future holds for us, but I'm glad our paths crossed and we got to know each other.</p>
+      <p>Mungkin aku nggak selalu pandai menyampaikan sesuatu, tapi aku harap Kk tahu kalau kehadiran Kk punya arti tersendiri buatku.</p>
+      <figure class="photo small"><img src="n4.jpg" alt="Nanami"></figure>
+      <div class="note alt tape hand">P.S. Jangan lupa bahagia, Kak. And please don't forget to take care of yourself, even when life gets busy.</div>
+      <figure class="photo hw"><img src="note.jpg" alt="A handwritten note from Zyan" onerror="this.parentNode.remove()"></figure>
+      <p class="hand sign">— Zyan</p>
+      
+    </section>
+  </div>
+
+  
+</main>
+
+<!-- OPENING: merpati dan amplop -->
+<div class="screen" id="intro">
+  <div class="stage">
+    <svg class="dove" viewBox="0 0 140 110" aria-hidden="true">
+      <g stroke="#5f7d95" stroke-width="1.6" stroke-linejoin="round" fill="#fdf9ee">
+        <path class="wing" d="M70 55C55 35 40 15 18 10c4 8 2 9 8 14-6 0-5 3 2 9-5 1-3 5 4 9 8 12 22 17 38 13z" fill="#dbe6ee"/>
+        <path d="M45 62 8 58l12 9-14 4 16 5-9 8 38-9C62 90 94 86 101 62c3-9 5-12 10-14l13-3-12-6c-4-12-21-12-27 0-8 16-20 21-40 23z"/>
+        <path class="wing" d="M82 60C72 37 60 22 40 15c3 8 1 9 6 15-6-1-5 3 1 9-4 1-2 5 4 9 7 13 17 17 31 12z"/>
+        <path d="M70 82v13l-6 4m6-4 6 4M83 79v16l-5 4m5-4 7 4" fill="none"/>
+      </g>
+      <circle cx="107" cy="42" r="2.2" fill="#37444f"/>
+      <path d="m122 43 11 3-12 3z" fill="#c9a66b"/>
+      <g class="mail"><rect x="74" y="92" width="20" height="14" fill="#e4d5bb" stroke="#5f7d95"/><path d="m74 92 10 8 10-8" fill="none" stroke="#5f7d95"/></g>
+    </svg>
+    <button id="env" aria-label="Open the letter">
+      <i class="paper"></i><i class="pocket"></i><i class="flap"></i>
+      <span class="twine"></span><span class="stamp">by<br>dove<br>post</span><span class="seal">Z</span><span class="to">To: Astrid Bangh</span>
+    </button>
+  </div>
+  <div id="arrive" role="status">
+    <p class="hand">A letter has arrived for you.</p>
+    <small id="hint">pull the string</small>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const intro = $('intro'), letter = $('letter'), song = $('song');
+const pages = [...document.querySelectorAll('.page')];
+const items = [...document.querySelectorAll('.item')];
+let opened = false, last;
+
+setTimeout(() => intro.classList.add('arrived'), 3600);
+
+// ketuk 1: lepas tali. ketuk 2: buka amplop + musik
+$('env').onclick = () => {
+  if (opened) return;
+  if (!intro.classList.contains('untied')) {
+    intro.classList.add('untied');
+    $('hint').textContent = 'now open it';
+    return;
+  }
+  opened = true;
+  song.play().catch(() => {});
+  intro.classList.add('open');
+  setTimeout(() => { intro.classList.add('hide'); letter.classList.remove('hide'); }, 1600);
+};
+
+function close() {
+  pages.forEach(p => p.classList.remove('on'));
+  $('desk').inert = false;
+  if (last) last.focus();
+}
+pages.forEach(p => {
+  const b = document.createElement('button');
+  b.className = 'back hand';
+  b.textContent = 'Put it back';
+  b.onclick = close;
+  p.prepend(b);
+});
+items.forEach(item => item.onclick = () => {
+  last = item;
+  item.classList.add('read');
+  const p = pages[item.dataset.n];
+  p.scrollTop = 0;
+  p.classList.add('on');
+  $('desk').inert = true;
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+document.addEventListener('visibilitychange', () => {
+  if (!opened) return;
+  if (document.hidden) song.pause();
+  else song.play().catch(() => {});
+});
+</script>
+</body>
+</html>
